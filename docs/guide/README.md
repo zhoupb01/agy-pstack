@@ -4,10 +4,10 @@ pstack works best when you stop micromanaging the agent. You describe what you w
 
 Here's what you'll learn:
 
-1. [Set up pstack](./01-setup.md). Install agy-pstack v0.16.0 for Google Antigravity and pick your models.
+1. [Set up pstack](./01-setup.md). Install agy-pstack v0.16.1 for Google Antigravity and pick your models.
 2. [Route work through `/poteto-mode`](./02-poteto-mode.md). Give it a goal and watch it pick a playbook.
 3. [Understand the code](./03-understand.md). A read-only investigation, then `/how`, `/why`, `/teach`, and `/recall` before you edit anything.
-4. [Design the change](./04-design.md). `/architect`, `/arena`, pstack’s `swarm` skill, `/interrogate`, prototypes, and plans before code locks in a shape.
+4. [Design the change](./04-design.md). `/architect`, `/arena`, `/pstack-swarm`, `/interrogate`, prototypes, and plans before code locks in a shape.
 5. [Build and clean the change](./05-build-and-clean.md). The build playbooks, `/tdd`, `/unslop`, and `/no-comments`.
 6. [Verify and ship](./06-verify-and-ship.md). Prove behavior on the real app, formally verify what tests rarely reach, vet numbers with `/benchmark-checklist`, then open a focused PR and drive it to merged.
 7. [Run work while you sleep](./07-overnight.md). Trust before loops, an overnight contract, a decision log you can audit, and scheduled checks across projects.

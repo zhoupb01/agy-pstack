@@ -2,8 +2,6 @@
 name: poteto-mode
 description: poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for poteto, /poteto-mode, or requests to work in this style.
 disable-model-invocation: true
-icon: crown
-color: yellow
 ---
 
 # Poteto mode
@@ -19,7 +17,7 @@ The remaining triggers live only here:
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
 - Starting any agent → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `poteto-agent`.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
-- Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
+- Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **pstack-swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 - Before commit → run **unslop** and **no-comments**, then review the diff by ablation. Check what each addition contributes and remove what the behavior and checks can do without. Before review → **no-comments**.
 - Shipping UI / IDE / CLI → use the project’s `.agents/skills/verify-<app>/` skill, `run_command` for CLI or Playwright checks, or `invoke_subagent` with `TypeName: "browser"` or Chrome DevTools MCP for UI checks.
@@ -83,7 +81,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-**Use `invoke_subagent` with `TypeName: "poteto-agent"` for code and helper delegates you spawn directly inside a playbook step.** The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `TypeName`. Respect it.
+**Use `invoke_subagent` with `TypeName: "poteto-agent"` for code and helper delegates you spawn directly inside a playbook step.** The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `pstack-swarm`) set their own `TypeName`. Respect it.
 
 Give every agent a `Role` (a 2–5 word job title) and a `Prompt` with the kickoff and exact absolute file paths. Use `TypeName: "research"` for read-only exploration, `TypeName: "self"` for full write and MCP access, and `TypeName: "browser"` for browser work. Omit `Workspace` to inherit the workspace. For an isolated checkout set `Workspace: "share"` and name the base branch or commit in `Prompt`. Subagents run in the background and notify you when done.
 

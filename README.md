@@ -16,16 +16,14 @@ fork it. improve it. make it yours. PRs are welcome!
 
 ## install
 
-install agy-pstack v0.16.0 for Google Antigravity (`agy`) with git and bun.
+install agy-pstack v0.16.1 for Google Antigravity (`agy`).
 
 ```bash
 git clone https://github.com/zhoupb01/agy-pstack.git ~/.gemini/config/plugins/pstack
-(cd ~/.gemini/config/plugins/pstack/skills/poteto-mode/scripts && bun install)
-(cd ~/.gemini/config/plugins/pstack/skills/statechart/scripts && bun install)
 agy plugin validate --strict ~/.gemini/config/plugins/pstack
 ```
 
-open your project in Antigravity once validation passes. or download `agy-pstack-0.16.0.tgz` from [Releases](https://github.com/zhoupb01/agy-pstack/releases), extract `pstack/`, and run `agy plugin install ./pstack`.
+open your project in Antigravity once validation passes. or download `agy-pstack-0.16.1.tgz` from [Releases](https://github.com/zhoupb01/agy-pstack/releases), extract `pstack/`, and run `agy plugin install ./pstack`.
 
 ## get started
 
@@ -104,9 +102,7 @@ for an overnight run, set a checkable finish condition with `/goal`. ask the age
 
 ## skills
 
-Antigravity's `/swarm` opens its built-in swarm board, while asking for pstack's `swarm` skill directly or through `/poteto-mode` runs `skills/swarm/SKILL.md`.
-
-[`/poteto-mode`](./skills/poteto-mode/SKILL.md) runs most of these for you when a step needs them (`why`, `architect`, `arena`, `swarm`, `interrogate`, `unslop`, `no-comments`, `technical-writing`, `tdd`, and the principles). the table below is for when you want one directly:
+[`/poteto-mode`](./skills/poteto-mode/SKILL.md) runs most of these for you when a step needs them (`why`, `architect`, `arena`, `pstack-swarm`, `interrogate`, `unslop`, `no-comments`, `technical-writing`, `tdd`, and the principles). the table below is for when you want one directly:
 
 ```
 /how do we cancel runs? do we have an n+1 when we look up every run to cancel?
@@ -134,7 +130,7 @@ Antigravity's `/swarm` opens its built-in swarm board, while asking for pstack's
 | [`/blast-radius`](./skills/blast-radius/SKILL.md) | you have a small-looking change and want to know what else it could break, with the one fact it's safe because of proven by running code, not asserted. |
 | [`/architect`](./skills/architect/SKILL.md) | you're about to write code that crosses a function boundary and want the caller's usage, types, and module shape settled first. |
 | [`/arena`](./skills/arena/SKILL.md) | you want N parallel attempts at the same thing, then to grab the best parts of each. |
-| [pstack `swarm`](./skills/swarm/SKILL.md) | you want N parallel workers across different slices or races, then one aggregated report. |
+| [`/pstack-swarm`](./skills/pstack-swarm/SKILL.md) | you want N parallel workers across different slices or races, then one aggregated report. |
 | [`/interrogate`](./skills/interrogate/SKILL.md) | you have a diff and want different models to try to break it, keeping only findings a run proves. |
 | [`/automate-me`](./skills/automate-me/SKILL.md) | you want your own `-mode` skill, drafted from how you've actually worked. |
 | [`/make-bot-ui`](./skills/make-bot-ui/SKILL.md) | you want a page or dashboard whose buttons wake a bot over a project webhook, including server-side key handling and Tailscale. |
@@ -194,8 +190,8 @@ architect:         design this instrumentation to be high signal with no false p
                    this first.
 arena:             /arena take my prompt to the arena verbatim. i want to compare their proposals
                    with yours.
-swarm:             /poteto-mode use pstack’s swarm skill. check every package under packages/
-                   against its check.sh. one worker per package. one report.
+pstack-swarm:      /pstack-swarm check every package under packages/ against its check.sh. one
+                   worker per package. one report.
 interrogate:       /interrogate review this pr.
 tdd:               /tdd implement
 unslop:            can we unslop and tighten the new changes?

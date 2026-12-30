@@ -1,15 +1,13 @@
 # Set up pstack
 
-Install agy-pstack v0.16.0 in Google Antigravity, pick which models pstack uses, and run your first task.
+Install agy-pstack v0.16.1 in Google Antigravity, pick which models pstack uses, and run your first task.
 
 ## Install the plugin
 
-Run these commands in a terminal with Git, Bun and `agy` on your path.
+Run these commands in a terminal with Git and `agy` on your path.
 
 ```bash
 git clone https://github.com/zhoupb01/agy-pstack.git ~/.gemini/config/plugins/pstack
-(cd ~/.gemini/config/plugins/pstack/skills/poteto-mode/scripts && bun install)
-(cd ~/.gemini/config/plugins/pstack/skills/statechart/scripts && bun install)
 agy plugin validate --strict ~/.gemini/config/plugins/pstack
 ```
 

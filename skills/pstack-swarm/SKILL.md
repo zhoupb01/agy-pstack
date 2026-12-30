@@ -1,12 +1,10 @@
 ---
-name: swarm
-description: "Fan out N parallel workers, drain them, and return one report. Use for pstack’s swarm skill, 'swarm this', or parallel coverage, races, gauntlets, and exploration."
+name: pstack-swarm
+description: "Fan out N parallel workers, drain them, and return one report. Use for /pstack-swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration."
 disable-model-invocation: true
 ---
 
-# Swarm
-
-Antigravity's `/swarm` opens its built-in swarm board, while asking for pstack's `swarm` skill directly or through `/poteto-mode` runs `skills/swarm/SKILL.md`.
+# pstack-swarm
 
 ## Start
 

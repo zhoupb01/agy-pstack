@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@cursor-skill/statechart",
+      "name": "@agy-pstack/statechart",
       "devDependencies": {
         "fast-check": "4.5.3",
       },
